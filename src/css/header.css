@@ -1,0 +1,98 @@
+.header { padding: 30px 0 40px; }
+
+.header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.header__logo img { height: 40px; }
+
+.header__title {
+  font-size: 28px;
+  text-align: center;
+  color: var(--accent-pink);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.search__wrapper { position: relative; width: 100%; }
+
+.search__input {
+  width: 100%;
+  height: 50px;
+  padding: 0 50px 0 20px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  font-size: 16px;
+  outline: none;
+  backdrop-filter: blur(5px);
+}
+.search__input::placeholder { color: var(--text-muted); }
+.search__input:focus { border-color: var(--accent-pink); }
+
+.search__btn {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.search__btn:hover { color: var(--accent-pink); }
+
+.country { position: relative; width: 100%; }
+.country__toggle {
+  width: 100%;
+  height: 50px;
+  padding: 0 20px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+}
+.country__list {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0; right: 0;
+  max-height: 250px;
+  overflow-y: auto;
+  background: #1a1a1a;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  list-style: none;
+  z-index: 50;
+}
+.country__list li {
+  padding: 12px 20px;
+  cursor: pointer;
+}
+.country__list li:hover { background: var(--accent-pink); color: #fff; }
+
+@media (min-width: 768px) {
+  .header__inner { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+  .header__title { text-align: left; font-size: 36px; }
+  .search { flex-direction: row; max-width: none; }
+  .search__wrapper { flex: 1; }
+  .country { width: 250px; flex-shrink: 0; }
+}

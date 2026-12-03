@@ -1,0 +1,57 @@
+.events {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+/* Картка події - форма з макету */
+.event-card {
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.event-card:hover { transform: translateY(-5px); }
+
+.event-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* На макеті зображення квадратні з заокругленнями */
+  border-radius: 20px; /* Або специфічне заокруглення як на макеті */
+  overflow: hidden;
+  margin-bottom: 15px;
+  position: relative;
+  /* Додайте тінь, якщо потрібно */
+}
+
+.event-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card__title {
+  font-size: 16px;
+  color: var(--accent-pink);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.event-card__date, .event-card__venue {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.events__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 0;
+  font-size: 18px;
+}
